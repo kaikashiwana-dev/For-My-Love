@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ถึงที่รัก... เค้าขอโทษนะ ❤️</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Kanit:ital,wght@0,300;0,400;0,600;1,300&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Audio Control Button -->
+  <button id="audio-toggle" class="audio-btn" aria-label="Toggle Sound">
+    <span id="audio-icon">🎵</span>
+  </button>
+
+  <!-- Mobile Viewport Outer Container (9:19 Ratio Target) -->
+  <div class="mobile-frame">
+    
+    <!-- Background Ambient Particle Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ==================== SCENE 1: ENVELOPE ==================== -->
+    <div id="scene-1" class="scene active">
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope-glow"></div>
+        
+        <!-- 3D Envelope Container -->
+        <div class="envelope" id="envelope">
+          <!-- Back flap -->
+          <div class="flap flap-back"></div>
+          
+          <!-- Letter sliding out -->
+          <div class="letter" id="letter">
+            <div class="letter-content">
+              <span class="letter-heart">💖</span>
+              <p class="letter-text">I'm so sorry...</p>
+            </div>
+          </div>
+          
+          <!-- Front Pocket sides -->
+          <div class="pocket"></div>
+          
+          <!-- Top opening Flap -->
+          <div class="flap flap-top" id="flap-top"></div>
+          
+          <!-- Front Address Label -->
+          <div class="label-container">
+            <div class="stamp">❤️</div>
+            <div class="to-beloved">ถึงที่รัก</div>
+            <p class="tap-hint">แตะที่ซองจดหมายเพื่อเปิด 💌</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bursting Words Container -->
+      <div id="burst-container" class="burst-container"></div>
+    </div>
+
+    <!-- ==================== SCENE 2: MESSAGE CARDS ==================== -->
+    <div id="scene-2" class="scene">
+      <div class="message-card-wrapper">
+        <div class="message-card glass-panel">
+          <div class="card-header">
+            <span class="card-badge">ความรู้สึกจากหัวใจ</span>
+            <span class="card-step" id="card-step-indicator">1 / 4</span>
+          </div>
+
+          <!-- Typing Text Display -->
+          <div class="typing-container">
+            <p id="typing-text" class="typing-text"></p>
+            <span class="cursor" id="typing-cursor">|</span>
+          </div>
+
+          <!-- Next Button (Appears after sentence finishes) -->
+          <div class="action-container">
+            <button id="next-btn" class="glow-btn hidden">
+              <span class="btn-text" id="btn-text">กดตรงนี้เพื่อไปต่อ 💕</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 3: 3D PARTICLE HEART ==================== -->
+    <div id="scene-3" class="scene">
+      <!-- 3D Particle Heart Canvas Engine -->
+      <canvas id="heart-canvas"></canvas>
+
+      <!-- Final Overlay Message -->
+      <div id="final-message-container" class="final-message-container hidden">
+        <h1 class="final-title">I Love You With All My Heart</h1>
+        <p class="final-subtitle">ยกโทษให้เค้านะคนดี... กลับมารักกันเหมือนเดิมนะครับ ❤️</p>
+        
+        <button id="replay-btn" class="replay-btn">
+          <span>เปิดจดหมายใหม่อีกครั้ง 💌</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

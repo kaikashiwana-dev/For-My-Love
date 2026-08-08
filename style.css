@@ -1,0 +1,601 @@
+/* ==========================================================================
+   Romantic Apology Mobile Animation (9:19 Ratio Target)
+   Design System & Styling
+   ========================================================================== */
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #090514 0%, #170a2c 50%, #2b0f3a 100%);
+  --accent-pink: #ff4d8d;
+  --accent-soft-pink: #ff85b3;
+  --accent-red: #ff2a55;
+  --accent-gold: #ffe082;
+  --text-main: #fff0f5;
+  --text-muted: rgba(255, 240, 245, 0.7);
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-glow: 0 8px 32px 0 rgba(255, 77, 141, 0.2);
+  --font-heading: 'Prompt', sans-serif;
+  --font-romantic: 'Dancing Script', 'Great Vibes', cursive;
+  --font-body: 'Kanit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #05020a;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==================== AUDIO TOGGLE BUTTON ==================== */
+.audio-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.audio-btn:active {
+  transform: scale(0.92);
+}
+
+.audio-btn.playing {
+  background: rgba(255, 77, 141, 0.3);
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 20px rgba(255, 77, 141, 0.5);
+  animation: pulse-audio 2s infinite ease-in-out;
+}
+
+@keyframes pulse-audio {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ==================== MOBILE FRAME (9:19 ASPECT RATIO) ==================== */
+.mobile-frame {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 420px;
+  max-height: 884px; /* Approx 9:19 Ratio (393px * (19/9) ~ 830px) */
+  aspect-ratio: 9 / 19;
+  background: var(--bg-gradient);
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 77, 141, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 480px) {
+  .mobile-frame {
+    border-radius: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Background Canvas */
+#bg-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scenes Manager */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  z-index: 2;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==================== SCENE 1: ENVELOPE ==================== */
+#scene-1 {
+  perspective: 1000px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 290px;
+  height: 200px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.envelope-glow {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: radial-gradient(circle, rgba(255, 77, 141, 0.35) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 30px;
+  filter: blur(15px);
+  animation: aura-glow 3s infinite alternate ease-in-out;
+}
+
+@keyframes aura-glow {
+  0% { opacity: 0.5; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #f7d6e0, #f2b5cb);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+}
+
+/* Back flap */
+.flap.flap-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #e5a4ba;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+/* Sliding Letter inside */
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  right: 15px;
+  height: 170px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(0);
+}
+
+.letter-heart {
+  font-size: 32px;
+  margin-bottom: 8px;
+  animation: beat 1.2s infinite ease-in-out;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.letter-text {
+  font-family: var(--font-romantic);
+  font-size: 24px;
+  color: #c72c5b;
+  font-weight: bold;
+}
+
+/* Pocket Front Sides */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f4b6cb 50%, #ea9cb6 50%);
+  clip-path: polygon(0 0, 50% 55%, 100 0, 100% 100%, 0 100%);
+  border-radius: 0 0 12px 12px;
+  z-index: 3;
+}
+
+/* Top Opening Flap */
+.flap.flap-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 115px;
+  background: #f7c3d4;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 4;
+}
+
+/* Front Address Label Container */
+.label-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 82%;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px dashed #e693ad;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  transition: opacity 0.5s ease;
+}
+
+.stamp {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  font-size: 20px;
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(255, 77, 141, 0.3);
+}
+
+.to-beloved {
+  font-family: var(--font-romantic);
+  font-size: 36px;
+  color: #b81d4b;
+  line-height: 1.1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tap-hint {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: #7a354c;
+  margin-top: 6px;
+  font-weight: 500;
+  animation: pulse-text 1.5s infinite alternate;
+}
+
+@keyframes pulse-text {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* Open Envelope Active Animation Classes */
+.envelope.open .flap.flap-top {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateY(-110px);
+  z-index: 3;
+}
+
+.envelope.open .label-container {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bursting Words Container & Flying Words */
+.burst-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.burst-word {
+  position: absolute;
+  font-family: var(--font-romantic);
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--accent-pink), 0 0 24px var(--accent-red);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: burst-fly 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes burst-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx) * 0.3), calc(-50% + var(--dy) * 0.3)) scale(1.2) rotate(var(--rot));
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(calc(var(--rot) * 1.5));
+  }
+}
+
+/* Flying Heart Particles */
+.flying-particle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  animation: fly-particle-anim 2s ease-out forwards;
+}
+
+@keyframes fly-particle-anim {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--p-dx)), calc(-50% + var(--p-dy))) scale(1.5) rotate(180deg);
+  }
+}
+
+/* ==================== SCENE 2: MESSAGE CARDS ==================== */
+.message-card-wrapper {
+  width: 100%;
+  max-width: 350px;
+  padding: 10px;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 30px 24px;
+  box-shadow: var(--glass-glow), 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-badge {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(255, 77, 141, 0.2);
+  border: 1px solid rgba(255, 77, 141, 0.4);
+  color: var(--accent-soft-pink);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.card-step {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.typing-container {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 140px;
+  margin: 10px 0;
+  position: relative;
+}
+
+.typing-text {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-main);
+  font-weight: 400;
+  display: inline;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cursor {
+  display: inline-block;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--accent-pink);
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.action-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 54px;
+}
+
+.glow-btn {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-red) 100%);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255, 42, 85, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.glow-btn.hidden {
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+}
+
+.glow-btn:hover, .glow-btn:active {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 42, 85, 0.6);
+}
+
+.btn-sparkle {
+  animation: sparkle-rotate 3s infinite linear;
+}
+
+@keyframes sparkle-rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ==================== SCENE 3: 3D PARTICLE HEART ==================== */
+#scene-3 {
+  background-color: #000000;
+  padding: 0;
+}
+
+#heart-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.final-message-container {
+  position: absolute;
+  bottom: 50px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.final-message-container.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+}
+
+.final-title {
+  font-family: var(--font-romantic);
+  font-size: 34px;
+  background: linear-gradient(135deg, #ffffff 0%, #ff85b3 50%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(255, 77, 141, 0.6);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.final-subtitle {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-weight: 300;
+  max-width: 300px;
+}
+
+.replay-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  border-radius: 25px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.replay-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 77, 141, 0.3);
+}
